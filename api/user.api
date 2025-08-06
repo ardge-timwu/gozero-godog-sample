@@ -1,0 +1,64 @@
+syntax = "v1"
+
+info (
+	title:   "User Service API"
+	desc:    "A simple user management service"
+	author:  "developer"
+	version: "v1.0"
+)
+
+type (
+	CreateUserRequest {
+		Name  string `json:"name" validate:"required"`
+		Email string `json:"email" validate:"required,email"`
+		Age   int    `json:"age" validate:"required,min=1,max=120"`
+	}
+	CreateUserResponse {
+		ID    int64  `json:"id"`
+		Name  string `json:"name"`
+		Email string `json:"email"`
+		Age   int    `json:"age"`
+	}
+	GetUserRequest {
+		ID int64 `path:"id"`
+	}
+	GetUserResponse {
+		ID    int64  `json:"id"`
+		Name  string `json:"name"`
+		Email string `json:"email"`
+		Age   int    `json:"age"`
+	}
+	UpdateUserRequest {
+		ID    int64  `path:"id"`
+		Name  string `json:"name,optional"`
+		Email string `json:"email,optional"`
+		Age   int    `json:"age,optional"`
+	}
+	UpdateUserResponse {
+		ID    int64  `json:"id"`
+		Name  string `json:"name"`
+		Email string `json:"email"`
+		Age   int    `json:"age"`
+	}
+	DeleteUserRequest {
+		ID int64 `path:"id"`
+	}
+	DeleteUserResponse {
+		Message string `json:"message"`
+	}
+)
+
+service user-api {
+	@handler CreateUserHandler
+	post /api/users (CreateUserRequest) returns (CreateUserResponse)
+
+	@handler GetUserHandler
+	get /api/users/:id (GetUserRequest) returns (GetUserResponse)
+
+	@handler UpdateUserHandler
+	put /api/users/:id (UpdateUserRequest) returns (UpdateUserResponse)
+
+	@handler DeleteUserHandler
+	delete /api/users/:id (DeleteUserRequest) returns (DeleteUserResponse)
+}
+
